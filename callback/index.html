@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tesla authorization</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 40rem;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.5;
+      color: #111;
+    }
+    h1 {
+      font-size: 1.5rem;
+    }
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+    textarea,
+    input {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 0.25rem;
+      font-family: ui-monospace, monospace;
+      font-size: 0.95rem;
+    }
+    textarea {
+      min-height: 6rem;
+    }
+    .hint {
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      background: #fff6e5;
+      border: 1px solid #e6c200;
+    }
+  </style>
+</head>
+<body>
+  <h1>Tesla authorization</h1>
+  <p>Copy the code below and send it to Bot boy. Nothing on this page is sent anywhere.</p>
+  <p id="missing" class="hint" hidden>No authorization code was found. Retry the authorization link.</p>
+  <label for="code">code</label>
+  <textarea id="code" readonly></textarea>
+  <label for="state">state</label>
+  <input id="state" type="text" readonly>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var code = params.get("code");
+      var state = params.get("state");
+      var codeField = document.getElementById("code");
+      var stateField = document.getElementById("state");
+      if (!code) {
+        document.getElementById("missing").hidden = false;
+        codeField.value = "";
+        stateField.value = state || "";
+        return;
+      }
+      codeField.value = code;
+      stateField.value = state || "";
+    })();
+  </script>
+</body>
+</html>
